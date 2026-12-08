@@ -82,9 +82,9 @@ In the **Medium** article, [**Implementing Social Login in a Spring Boot and Rea
 
 - In a terminal, make sure you are inside the `springboot-react-social-login` root folder;
 
-- Run the following command to start Docker Compose containers:
+- Run the following command to start Compose containers:
   ```bash
-  docker compose up -d
+  podman compose up -d
   ```
 
 ## Running movie-app using Maven & Npm
@@ -196,7 +196,7 @@ In the **Medium** article, [**Implementing Social Login in a Spring Boot and Rea
 
 - **Postgres**
   ```bash
-  docker exec -it postgres psql -U postgres -d moviedb
+  podman exec -it postgres psql -U postgres -d moviedb
   \dt
   ```
 
@@ -204,9 +204,9 @@ In the **Medium** article, [**Implementing Social Login in a Spring Boot and Rea
 
 - To stop `movie-api` and `movie-ui`, go to the terminals where they are running and press `Ctrl+C`;
 
-- To stop and remove Docker Compose containers, network, and volumes, go to a terminal and, inside the `springboot-react-social-login` root folder, run the following command:
+- To stop and remove Compose containers, network, and volumes, go to a terminal and, inside the `springboot-react-social-login` root folder, run the following command:
   ```bash
-  docker compose down -v
+  podman compose down -v
   ```
 
 ## Running Tests

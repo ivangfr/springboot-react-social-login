@@ -31,10 +31,9 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
         oAuth2UserInfoExtractors.stream()
             .filter(extractor -> extractor.accepts(userRequest))
             .findFirst()
-            .orElseThrow(
-                () ->
-                    new InternalAuthenticationServiceException(
-                        "The OAuth2 provider is not supported yet"))
+            .orElseThrow(() ->
+                new InternalAuthenticationServiceException(
+                    "The OAuth2 provider is not supported yet"))
             .extractUserInfo(oAuth2User);
 
     User user = upsertUser(customUserDetails);
@@ -45,23 +44,21 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
     User user =
         userService
             .getUserByUsername(customUserDetails.getUsername())
-            .map(
-                existing -> {
-                  existing.setEmail(customUserDetails.getEmail());
-                  existing.setImageUrl(customUserDetails.getAvatarUrl());
-                  return existing;
-                })
-            .orElseGet(
-                () -> {
-                  User newUser = new User();
-                  newUser.setUsername(customUserDetails.getUsername());
-                  newUser.setName(customUserDetails.getName());
-                  newUser.setEmail(customUserDetails.getEmail());
-                  newUser.setImageUrl(customUserDetails.getAvatarUrl());
-                  newUser.setProvider(customUserDetails.getProvider());
-                  newUser.setRole(Role.USER);
-                  return newUser;
-                });
+            .map(existing -> {
+              existing.setEmail(customUserDetails.getEmail());
+              existing.setImageUrl(customUserDetails.getAvatarUrl());
+              return existing;
+            })
+            .orElseGet(() -> {
+              User newUser = new User();
+              newUser.setUsername(customUserDetails.getUsername());
+              newUser.setName(customUserDetails.getName());
+              newUser.setEmail(customUserDetails.getEmail());
+              newUser.setImageUrl(customUserDetails.getAvatarUrl());
+              newUser.setProvider(customUserDetails.getProvider());
+              newUser.setRole(Role.USER);
+              return newUser;
+            });
     return userService.saveUser(user);
   }
 }

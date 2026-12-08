@@ -1,7 +1,7 @@
 services:
 
   postgres:
-    image: 'postgres:18.4'
+    image: 'postgres:19.0'
     container_name: 'postgres'
     restart: unless-stopped
     ports:

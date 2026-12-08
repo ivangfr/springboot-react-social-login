@@ -35,45 +35,41 @@ public class SecurityConfig {
 
   @Bean
   SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-    return http.authorizeHttpRequests(
-            authorizeHttpRequests ->
-                authorizeHttpRequests
-                    .requestMatchers(HttpMethod.GET, "/api/movies", "/api/movies/**")
-                    .hasAnyAuthority(Role.ADMIN.name(), Role.USER.name())
-                    .requestMatchers(HttpMethod.GET, "/api/users/me")
-                    .hasAnyAuthority(Role.ADMIN.name(), Role.USER.name())
-                    .requestMatchers("/api/movies", "/api/movies/**")
-                    .hasAnyAuthority(Role.ADMIN.name())
-                    .requestMatchers("/api/users", "/api/users/**")
-                    .hasAnyAuthority(Role.ADMIN.name())
-                    .requestMatchers("/public/**", "/auth/**", "/oauth2/**")
-                    .permitAll()
-                    .requestMatchers(
-                        "/",
-                        "/error",
-                        "/csrf",
-                        "/swagger-ui.html",
-                        "/swagger-ui/**",
-                        "/v3/api-docs",
-                        "/v3/api-docs/**")
-                    .permitAll()
-                    .anyRequest()
-                    .authenticated())
-        .oauth2Login(
-            oauth2Login ->
-                oauth2Login
-                    .userInfoEndpoint(
-                        userInfoEndpoint -> userInfoEndpoint.userService(customOauth2UserService))
-                    .successHandler(customAuthenticationSuccessHandler))
+    return http.authorizeHttpRequests(authorizeHttpRequests ->
+            authorizeHttpRequests
+                .requestMatchers(HttpMethod.GET, "/api/movies", "/api/movies/**")
+                .hasAnyAuthority(Role.ADMIN.name(), Role.USER.name())
+                .requestMatchers(HttpMethod.GET, "/api/users/me")
+                .hasAnyAuthority(Role.ADMIN.name(), Role.USER.name())
+                .requestMatchers("/api/movies", "/api/movies/**")
+                .hasAnyAuthority(Role.ADMIN.name())
+                .requestMatchers("/api/users", "/api/users/**")
+                .hasAnyAuthority(Role.ADMIN.name())
+                .requestMatchers("/public/**", "/auth/**", "/oauth2/**")
+                .permitAll()
+                .requestMatchers(
+                    "/",
+                    "/error",
+                    "/csrf",
+                    "/swagger-ui.html",
+                    "/swagger-ui/**",
+                    "/v3/api-docs",
+                    "/v3/api-docs/**")
+                .permitAll()
+                .anyRequest()
+                .authenticated())
+        .oauth2Login(oauth2Login ->
+            oauth2Login
+                .userInfoEndpoint(
+                    userInfoEndpoint -> userInfoEndpoint.userService(customOauth2UserService))
+                .successHandler(customAuthenticationSuccessHandler))
         .logout(l -> l.logoutSuccessUrl("/").permitAll())
         .addFilterBefore(tokenAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-        .sessionManagement(
-            sessionManagement ->
-                sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .exceptionHandling(
-            exceptionHandling ->
-                exceptionHandling.authenticationEntryPoint(
-                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+        .sessionManagement(sessionManagement ->
+            sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .exceptionHandling(exceptionHandling ->
+            exceptionHandling.authenticationEntryPoint(
+                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
         .cors(Customizer.withDefaults())
         .csrf(AbstractHttpConfigurer::disable)
         .build();

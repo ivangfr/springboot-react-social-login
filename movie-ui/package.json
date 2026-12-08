@@ -4,27 +4,27 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@mantine/core": "^9.4.2",
-    "@mantine/hooks": "^9.4.2",
-    "@tabler/icons-react": "^3.45.0",
-    "axios": "^1.18.1",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "react-router-dom": "^7.11.0"
+    "@mantine/core": "^9.9.0",
+    "@mantine/hooks": "^9.9.0",
+    "@tabler/icons-react": "^3.56.0",
+    "axios": "^1.22.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^7.0.0",
-    "@testing-library/react": "^16.3.2",
-    "@testing-library/user-event": "^14.6.1",
-    "@vitejs/plugin-react": "^6.0.4",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^9.39.4",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "jsdom": "^29.1.1",
-    "prettier": "^3.9.6",
-    "vite": "^8.1.5",
-    "vitest": "^4.1.10"
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "start": "vite",
