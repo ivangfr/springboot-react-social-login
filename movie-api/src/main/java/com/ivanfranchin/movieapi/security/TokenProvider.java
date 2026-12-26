@@ -28,11 +28,15 @@ public class TokenProvider {
   public static final String TOKEN_ISSUER = "movie-api";
   public static final String TOKEN_AUDIENCE = "movie-app";
 
-  @Value("${app.jwt.secret}")
-  private String jwtSecret;
+  private final String jwtSecret;
+  private final long jwtExpirationMinutes;
 
-  @Value("${app.jwt.expiration.minutes}")
-  private long jwtExpirationMinutes;
+  public TokenProvider(
+      @Value("${app.jwt.secret}") String jwtSecret,
+      @Value("${app.jwt.expiration.minutes}") long jwtExpirationMinutes) {
+    this.jwtSecret = jwtSecret;
+    this.jwtExpirationMinutes = jwtExpirationMinutes;
+  }
 
   public String generate(Authentication authentication) {
     CustomUserDetails user = (CustomUserDetails) authentication.getPrincipal();

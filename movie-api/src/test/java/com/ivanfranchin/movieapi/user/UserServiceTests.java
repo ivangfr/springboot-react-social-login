@@ -19,7 +19,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 @ExtendWith(SpringExtension.class)
 @Import(UserService.class)
-class UserServiceTest {
+class UserServiceTests {
 
   @MockitoBean UserRepository userRepository;
 
