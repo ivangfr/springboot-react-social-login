@@ -17,9 +17,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.test.util.ReflectionTestUtils;
 
-class TokenProviderTest {
+class TokenProviderTests {
 
   // 64-byte key (512 bits) required for HS512
   private static final String SECRET =
@@ -30,9 +29,7 @@ class TokenProviderTest {
 
   @BeforeEach
   void setUp() {
-    tokenProvider = new TokenProvider();
-    ReflectionTestUtils.setField(tokenProvider, "jwtSecret", SECRET);
-    ReflectionTestUtils.setField(tokenProvider, "jwtExpirationMinutes", EXPIRATION_MINUTES);
+    tokenProvider = new TokenProvider(SECRET, EXPIRATION_MINUTES);
   }
 
   @Test

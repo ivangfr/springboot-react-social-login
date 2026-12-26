@@ -31,7 +31,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 @WebMvcTest(AuthController.class)
 @Import(SecurityConfig.class)
-class AuthControllerTest {
+class AuthControllerTests {
 
   @Autowired MockMvc mockMvc;
 

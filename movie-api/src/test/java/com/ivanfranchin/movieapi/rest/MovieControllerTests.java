@@ -30,7 +30,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 @WebMvcTest(MovieController.class)
 @Import(SecurityConfig.class)
-class MovieControllerTest {
+class MovieControllerTests {
 
   @Autowired MockMvc mockMvc;
 
